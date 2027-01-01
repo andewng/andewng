@@ -144,13 +144,13 @@ I've designed and built more than 140 websites for small businesses, including s
 - **Review scores:** an RNN that predicts a review's star score from its text, with cleaning for emojis and non-English reviews.
 - **Text generator:** a character-level LSTM that writes text one letter at a time, comparing SimpleRNN, LSTM and GRU layers.
 
-<a href="https://github.com/andewng/Text-Analysis-Projects"><img src="assets/textanalysis.svg" width="100%" alt="Text Analysis: word clouds, association rule mining and sentiment on hotel reviews and news text. Public repository."></a>
+<a href="https://github.com/andewng/Text-Analysis-Projects"><img src="assets/textanalysis.svg" width="100%" alt="Text Analysis: keyword and association rule mining on BBC news articles. Public repository."></a>
 
-[**Text Analysis**](https://github.com/andewng/Text-Analysis-Projects): text mining on Keio Plaza hotel reviews and BBC news articles.
+[**Text Analysis**](https://github.com/andewng/Text-Analysis-Projects): keyword and association rule mining on 2,225 BBC news articles.
 
-- Cleans the text with stopword removal, tokenisation and lemmatisation, and compares lemmatising with stemming.
-- Explores it with word clouds, common phrases and review lengths by sentiment.
-- Uses association rule mining to find words that tend to appear together in reviews.
+- Cleans the text and compares lemmatising with stemming, then builds bag-of-words and TF-IDF matrices.
+- Pulls out each article's top TF-IDF keywords and mines them with Apriori, tuning support and confidence to get a useful number of rules.
+- Maps the rules as a network, surfacing pairs like *democrat ↔ liberal*, *immigration → tory* and *aviator → film*.
 
 ## Connect
 

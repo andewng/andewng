@@ -459,48 +459,45 @@ def deeplearning():
 
 
 def textanalysis():
+    # Figures are the notebook's own outputs (ARM sample.ipynb, BBC news dataset).
     d = ""
-    panels = [(50, "Word cloud", "EDA"), (420, "Words that go together", "ARM"), (790, "Review sentiment", "NLP")]
+    panels = [(50, "Top words", "BoW"), (420, "Rules found", "ARM"), (790, "Text features kept", "NLP")]
     for x, t, tag in panels:
         d += R(x, 50, 350, 300, 16, "#0f1219", LINE, extra='filter="url(#sh)"')
         d += T(x + 24, 88, t, 19, INK, 700) + R(x + 350 - 24 - 64, 68, 64, 28, 14, "#083344") + T(x + 350 - 24 - 32, 88, tag, 14, "#a5f3fc", 700, "middle", cls="m")
-    # word cloud
+    # top words (real counts)
     x = 50
-    words = [("shinjuku", 40, 70, 160, "#22d3ee", 800), ("room", 34, 230, 205, "#e2e8f0", 700), ("breakfast", 26, 80, 212, "#67e8f9", 600),
-             ("station", 22, 90, 256, "#94a3b8", 600), ("staff", 28, 215, 258, "#a5f3fc", 700), ("view", 20, 290, 160, "#64748b", 600),
-             ("tokyo", 24, 70, 300, "#e2e8f0", 700), ("clean", 18, 175, 300, "#64748b", 600), ("location", 18, 245, 300, "#94a3b8", 600),
-             ("service", 16, 285, 232, "#475569", 600)]
-    for w, sz, wx, wy, c, wt in words:
-        d += T(x + wx - 40, wy, w, sz, c, wt)
-    # association rules
+    top = [("film", 1148), ("bn", 958), ("music", 839), ("labour", 804), ("party", 799), ("election", 756)]
+    for i, (w, n) in enumerate(top):
+        y = 118 + i * 36
+        d += T(x + 24, y + 14, w, 15, DIM) + R(x + 104, y, 160 * n / 1148, 18, 5, "#22d3ee", extra=f'opacity="{1 - i * .1:.2f}"')
+        d += T(x + 112 + 160 * n / 1148, y + 14, f"{n:,}", 14, INK, 600, cls="m")
+    # rule network (real rules)
     x = 420
-    rules = [(("room", "clean"), "staff", .9), (("shinjuku",), "station", .75), (("breakfast",), "buffet", .6)]
-    for i, (lhs, rhs, conf) in enumerate(rules):
-        y = 120 + i * 74
-        cx = x + 24
-        for wd in lhs:
-            w = len(wd) * 9 + 20
-            d += R(cx, y, w, 30, 15, "#1f2533") + T(cx + w / 2, y + 20, wd, 14, INK, 600, "middle")
-            cx += w + 6
-        d += P(f"M{cx + 4} {y + 15} L{cx + 30} {y + 15}", "#22d3ee", 2.5) + P(f"M{cx + 23} {y + 9} L{cx + 30} {y + 15} L{cx + 23} {y + 21}", "#22d3ee", 2.5)
-        w = len(rhs) * 9 + 20
-        d += R(cx + 38, y, w, 30, 15, "#0e7490") + T(cx + 38 + w / 2, y + 20, rhs, 14, "#ecfeff", 700, "middle")
-        d += R(x + 24, y + 42, 300, 8, 4, "#1f2533") + R(x + 24, y + 42, 300 * conf, 8, 4, "#22d3ee", extra='opacity=".7"')
-    d += T(x + 24, 336, "bar = rule confidence", 13, FAINT)
-    # sentiment
+    nodes = {"film": (x + 250, 200, "#22d3ee"), "aviator": (x + 300, 130, "#67e8f9"), "festival": (x + 290, 280, "#67e8f9"),
+             "tory": (x + 80, 300, "#a78bfa"), "immigration": (x + 90, 235, "#c4b5fd"),
+             "democrat": (x + 70, 130, "#f0abfc"), "liberal": (x + 180, 130, "#f0abfc"),
+             "lleyton": (x + 160, 190, "#fcd34d"), "hewitt": (x + 180, 250, "#fcd34d")}
+    edges = [("aviator", "film"), ("festival", "film"), ("immigration", "tory"), ("democrat", "liberal"), ("liberal", "democrat"), ("lleyton", "hewitt")]
+    for a_, b_ in edges:
+        (x1, y1, c), (x2, y2, _) = nodes[a_], nodes[b_]
+        d += f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="{c}" stroke-opacity=".55" stroke-width="2"/>'
+    for name, (nx_, ny, c) in nodes.items():
+        w = len(name) * 8.4 + 18
+        d += R(nx_ - w / 2, ny - 13, w, 26, 13, "#0b0d12", c, 1.5) + T(nx_, ny + 5, name, 13, INK, 600, "middle")
+    # features kept (real)
     x = 790
-    review = ["“Great location next to", "Shinjuku station, and", "the staff were lovely.”"]
-    d += R(x + 24, 112, 302, 104, 10, "#0b0d12", LINE)
-    for i, ln in enumerate(review):
-        d += T(x + 40, 140 + i * 26, ln, 15, "#e2e8f0")
-    for i, (lab, c, w) in enumerate([("Positive", "#4ade80", 230), ("Neutral", "#94a3b8", 60), ("Negative", "#f87171", 40)]):
-        y = 240 + i * 34
-        d += T(x + 24, y + 12, lab, 15, DIM) + R(x + 110, y, 216, 14, 7, "#1f2533") + R(x + 110, y, w * 216 / 240, 14, 7, c)
+    feats = [("Raw text", 27459, "#475569"), ("Lemmatised", 24464, "#22d3ee"), ("Stemmed", 18769, "#64748b")]
+    for i, (lab, n, c) in enumerate(feats):
+        y = 122 + i * 62
+        d += T(x + 24, y + 14, lab, 15, DIM) + T(x + 326, y + 14, f"{n:,}", 15, INK, 700, "end", cls="m")
+        d += R(x + 24, y + 24, 302, 12, 6, "#1f2533") + R(x + 24, y + 24, 302 * n / 27459, 12, 6, c)
+    d += T(x + 24, 326, "Lemmatised text chosen for speed and quality.", 13, FAINT)
     d += T(70, 440, "Text Analysis", 48, INK, 800, extra='letter-spacing="-1.2"')
-    d += T(72, 484, "Cleaning, exploring and mining hotel reviews and news text.", 24, DIM)
-    d += T(72, 524, "Python · NLTK · scikit-learn · association rule mining", 20, FAINT)
+    d += T(72, 484, "Keyword and association rule mining on 2,225 BBC news articles.", 24, DIM)
+    d += T(72, 524, "Python · NLTK · scikit-learn · TF-IDF · Apriori", 20, FAINT)
     svg("textanalysis", 1200, 560, "#06b6d4", d,
-        "Text Analysis: word clouds, association rule mining and sentiment on hotel reviews and news text. Public repository.")
+        "Text Analysis: keyword and association rule mining on BBC news articles. Public repository.")
 
 
 if __name__ == "__main__":
