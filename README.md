@@ -31,7 +31,7 @@ Much of my work isn't public, so instead of code you'll find a walkthrough of wh
 <details>
 <summary><b>▶ Watch the demo</b></summary>
 <br>
-<img src="assets/submerge.gif" width="100%" alt="Submerge demo: the voice agent listening on the Mac desktop">
+<img src="assets/submerge.gif" width="100%" alt="Submerge demo: replying to a message by voice, changing its mind mid-sentence, and Float mode pointing without clicking">
 </details>
 
 <br>
