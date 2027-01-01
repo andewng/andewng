@@ -1,8 +1,8 @@
 <img src="assets/header.svg" width="100%" alt="Andrew">
 
-I'm Andrew. I build AI agents, desktop apps and automation tools: Mac apps in Swift, desktop apps in Electron and TypeScript, and backends in Python. I started out in data analytics and machine learning.
+I'm Andrew, I enjoy building stuff.
 
-Most of my work lives in private repositories, so this page shows what each project does rather than its code.
+Much of my work isn't public, so instead of code you'll find a walkthrough of what each project does.
 
 ## Featured work
 
