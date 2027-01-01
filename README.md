@@ -144,7 +144,7 @@ I've designed and built more than 140 websites for small businesses, including s
 - **Review scores:** an RNN that predicts a review's star score from its text, with cleaning for emojis and non-English reviews.
 - **Text generator:** a character-level LSTM that writes text one letter at a time, comparing SimpleRNN, LSTM and GRU layers.
 
-<a href="https://github.com/andewng/Text-Analysis-Projects"><img src="assets/textanalysis.svg" width="100%" alt="Text Analysis: keyword and association rule mining on BBC news articles. Public repository."></a>
+<a href="https://github.com/andewng/Text-Analysis-Projects"><img src="assets/text-analysis.svg" width="100%" alt="Text Analysis: keyword and association rule mining on BBC news articles. Public repository."></a>
 
 [**Text Analysis**](https://github.com/andewng/Text-Analysis-Projects): keyword and association rule mining on 2,225 BBC news articles.
 

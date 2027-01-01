@@ -496,7 +496,7 @@ def textanalysis():
     d += T(70, 440, "Text Analysis", 48, INK, 800, extra='letter-spacing="-1.2"')
     d += T(72, 484, "Keyword and association rule mining on 2,225 BBC news articles.", 24, DIM)
     d += T(72, 524, "Python · NLTK · scikit-learn · TF-IDF · Apriori", 20, FAINT)
-    svg("textanalysis", 1200, 560, "#06b6d4", d,
+    svg("text-analysis", 1200, 560, "#06b6d4", d,
         "Text Analysis: keyword and association rule mining on BBC news articles. Public repository.")
 
 
