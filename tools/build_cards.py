@@ -458,8 +458,53 @@ def deeplearning():
         "Deep Learning: a CNN food classifier, an RNN review scorer and an LSTM text generator. Public repository.")
 
 
+def textanalysis():
+    d = ""
+    panels = [(50, "Word cloud", "EDA"), (420, "Words that go together", "ARM"), (790, "Review sentiment", "NLP")]
+    for x, t, tag in panels:
+        d += R(x, 50, 350, 300, 16, "#0f1219", LINE, extra='filter="url(#sh)"')
+        d += T(x + 24, 88, t, 19, INK, 700) + R(x + 350 - 24 - 64, 68, 64, 28, 14, "#083344") + T(x + 350 - 24 - 32, 88, tag, 14, "#a5f3fc", 700, "middle", cls="m")
+    # word cloud
+    x = 50
+    words = [("shinjuku", 40, 70, 160, "#22d3ee", 800), ("room", 34, 230, 205, "#e2e8f0", 700), ("breakfast", 26, 80, 212, "#67e8f9", 600),
+             ("station", 22, 90, 256, "#94a3b8", 600), ("staff", 28, 215, 258, "#a5f3fc", 700), ("view", 20, 290, 160, "#64748b", 600),
+             ("tokyo", 24, 70, 300, "#e2e8f0", 700), ("clean", 18, 175, 300, "#64748b", 600), ("location", 18, 245, 300, "#94a3b8", 600),
+             ("service", 16, 285, 232, "#475569", 600)]
+    for w, sz, wx, wy, c, wt in words:
+        d += T(x + wx - 40, wy, w, sz, c, wt)
+    # association rules
+    x = 420
+    rules = [(("room", "clean"), "staff", .9), (("shinjuku",), "station", .75), (("breakfast",), "buffet", .6)]
+    for i, (lhs, rhs, conf) in enumerate(rules):
+        y = 120 + i * 74
+        cx = x + 24
+        for wd in lhs:
+            w = len(wd) * 9 + 20
+            d += R(cx, y, w, 30, 15, "#1f2533") + T(cx + w / 2, y + 20, wd, 14, INK, 600, "middle")
+            cx += w + 6
+        d += P(f"M{cx + 4} {y + 15} L{cx + 30} {y + 15}", "#22d3ee", 2.5) + P(f"M{cx + 23} {y + 9} L{cx + 30} {y + 15} L{cx + 23} {y + 21}", "#22d3ee", 2.5)
+        w = len(rhs) * 9 + 20
+        d += R(cx + 38, y, w, 30, 15, "#0e7490") + T(cx + 38 + w / 2, y + 20, rhs, 14, "#ecfeff", 700, "middle")
+        d += R(x + 24, y + 42, 300, 8, 4, "#1f2533") + R(x + 24, y + 42, 300 * conf, 8, 4, "#22d3ee", extra='opacity=".7"')
+    d += T(x + 24, 336, "bar = rule confidence", 13, FAINT)
+    # sentiment
+    x = 790
+    review = ["“Great location next to", "Shinjuku station, and", "the staff were lovely.”"]
+    d += R(x + 24, 112, 302, 104, 10, "#0b0d12", LINE)
+    for i, ln in enumerate(review):
+        d += T(x + 40, 140 + i * 26, ln, 15, "#e2e8f0")
+    for i, (lab, c, w) in enumerate([("Positive", "#4ade80", 230), ("Neutral", "#94a3b8", 60), ("Negative", "#f87171", 40)]):
+        y = 240 + i * 34
+        d += T(x + 24, y + 12, lab, 15, DIM) + R(x + 110, y, 216, 14, 7, "#1f2533") + R(x + 110, y, w * 216 / 240, 14, 7, c)
+    d += T(70, 440, "Text Analysis", 48, INK, 800, extra='letter-spacing="-1.2"')
+    d += T(72, 484, "Cleaning, exploring and mining hotel reviews and news text.", 24, DIM)
+    d += T(72, 524, "Python · NLTK · scikit-learn · association rule mining", 20, FAINT)
+    svg("textanalysis", 1200, 560, "#06b6d4", d,
+        "Text Analysis: word clouds, association rule mining and sentiment on hotel reviews and news text. Public repository.")
+
+
 if __name__ == "__main__":
     for f in (header, crew, apexsocial, submerge, voyage, jarvis, ultron, quantme, apexbot, websites,
-              cares, football, nasdaq, faceapp, deeplearning):
+              cares, football, nasdaq, faceapp, deeplearning, textanalysis):
         f()
     print("wrote", sorted(p.name for p in OUT.glob("*.svg")))
