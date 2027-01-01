@@ -146,14 +146,6 @@ I've designed and built more than 140 websites for small businesses, including s
 
 Also: [Text Analysis](https://github.com/andewng/Text-Analysis-Projects), association rule mining notebooks.
 
-## Toolbox
-
-- **Languages:** Python, TypeScript, JavaScript, Swift, Java, SQL
-- **Apps:** Electron, React, SwiftUI and AppKit, FastAPI, Flask
-- **AI:** Anthropic and OpenAI APIs, Claude Code and Codex agents, voice and screen automation
-- **Data:** Pandas, NumPy, scikit-learn, TensorFlow, Power BI, Tableau
-- **Shipping:** Docker, Vercel, SQLite, Postgres
-
 ## Connect
 
 [LinkedIn](https://www.linkedin.com/in/andrew-ng-814a87238/) · [Carousell](https://www.carousell.sg/p/cheapest-python-power-bi-assignment-project-help-debug-tutoring-1348474865/)
