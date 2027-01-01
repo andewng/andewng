@@ -97,15 +97,15 @@ My take on the open-source <a href="https://github.com/milind-soni/OpenMausBot">
 </tr>
 </table>
 
-Also built:
-
-- **Orientation AI Bot**: an OpenAI-powered support agent that answers customers inside a self-hosted Chatwoot inbox, starting with Telegram. Python and Docker.
-
 ## Website development
 
 <img src="assets/websites.svg" width="100%" alt="Website development: 140+ small-business websites.">
 
 I've designed and built more than 140 websites for small businesses, including salons, cafés, bakeries, florists, pet shops, tuition centres, and aircon and engineering firms. Each one is mobile-friendly and fast, and built around the business's services, reviews and contact options.
+
+Also built:
+
+- **Orientation AI Bot**: an OpenAI-powered support agent that answers customers inside a self-hosted Chatwoot inbox, starting with Telegram. Python and Docker.
 
 ## Data and machine learning
 
